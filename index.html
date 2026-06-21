@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Yoon — CS & Math @ UIUC</title>
+    <meta name="description" content="Joshua Yoon — CS & Math undergrad at UIUC, ML researcher at Duke, builder of cool stuff.">
+    <meta property="og:title" content="Joshua Yoon">
+    <meta property="og:description" content="CS & Math @ UIUC | Duke ML Research | Building Cool Stuff">
+    <meta property="og:type" content="website">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nanum+Brush+Script&family=Ma+Shan+Zheng&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent:  #ffd700;   /* yellow  */
+            --accent2: #ff2090;   /* hot pink */
+            --accent3: #00d4ff;   /* cyan    */
+            --dark:    rgba(6, 4, 14, 0.88);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* spray-paint wall: warm amber base, overlapping colour blasts */
+            background:
+                radial-gradient(ellipse 70% 55% at  5% 10%, rgba(255, 90,  0, 0.92) 0%, transparent 65%),
+                radial-gradient(ellipse 55% 50% at 92%  8%, rgba(220,  0,110, 0.88) 0%, transparent 62%),
+                radial-gradient(ellipse 60% 45% at 10% 80%, rgba( 10,130,255, 0.82) 0%, transparent 62%),
+                radial-gradient(ellipse 50% 55% at 90% 78%, rgba(110,  0,200, 0.78) 0%, transparent 60%),
+                radial-gradient(ellipse 80% 60% at 48% 48%, rgba(255,190,  0, 0.90) 0%, transparent 68%),
+                radial-gradient(ellipse 45% 42% at 62% 22%, rgba(255, 40,160, 0.72) 0%, transparent 58%),
+                radial-gradient(ellipse 50% 38% at 28% 35%, rgba(  0,200, 80, 0.55) 0%, transparent 55%),
+                #b86000;
+        }
+
+        body::before, body::after { content: none; }
+
+        /* canvas-texture grain over the wall */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+            background-size: 300px 300px;
+            mix-blend-mode: multiply;
+        }
+
+        /* dark spray streaks over the wall — like black outline strokes */
+        .streak {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .streak-1 {
+            width: 900px; height: 26px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.32) 30%, rgba(0,0,0,0.38) 60%, transparent);
+            top: 14%; left: -200px;
+            transform: rotate(-9deg);
+            filter: blur(3px);
+            animation: streakPulse 11s ease-in-out infinite;
+        }
+        .streak-2 {
+            width: 700px; height: 20px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.28) 35%, rgba(0,0,0,0.33) 65%, transparent);
+            top: 40%; right: -150px;
+            transform: rotate(6deg);
+            filter: blur(2px);
+            animation: streakPulse 14s ease-in-out infinite reverse;
+        }
+        .streak-3 {
+            width: 1000px; height: 16px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.22) 25%, rgba(0,0,0,0.28) 55%, transparent);
+            top: 65%; left: -240px;
+            transform: rotate(-5deg);
+            filter: blur(2px);
+            animation: streakPulse 17s ease-in-out infinite;
+        }
+        .streak-4 {
+            width: 600px; height: 30px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.35) 70%, transparent);
+            top: 83%; right: -100px;
+            transform: rotate(11deg);
+            filter: blur(3px);
+            animation: streakPulse 9s ease-in-out infinite reverse;
+        }
+        .streak-5 {
+            width: 750px; height: 18px;
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.30) 60%, transparent);
+            top: 52%; left: -160px;
+            transform: rotate(-16deg);
+            filter: blur(2px);
+            animation: streakPulse 13s ease-in-out infinite;
+        }
+
+        @keyframes streakPulse {
+            0%,100% { opacity: 1; }
+            40%     { opacity: 0.5; }
+            70%     { opacity: 0.8; }
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: flex-end;
+            gap: 2rem;
+            padding: 1.2rem 2rem;
+            background: rgba(4, 2, 10, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 2px solid rgba(255,215,0,0.25);
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: 'Permanent Marker', cursive;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        nav a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 12px var(--accent), 2px 2px 0 #000;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            padding-top: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before { content: none; }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content::after { content: none; }
+
+        /* bubble-letter heading */
+        h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 0.9;
+            font-family: 'Permanent Marker', cursive;
+            color: var(--accent);
+            -webkit-text-stroke: 4px #000;
+            text-shadow:
+                5px 5px 0 #c44,
+                8px 8px 0 #000,
+                0 0 40px rgba(255,215,0,0.4);
+            transform: rotate(-2deg);
+            display: inline-block;
+        }
+
+        /* glitch layers ride on top of the stroke */
+        .glitch { position: relative; display: inline-block; }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            color: var(--accent);
+            -webkit-text-stroke: 4px #000;
+        }
+        .glitch::before {
+            animation: glitch1 2.5s infinite;
+            color: var(--accent2);
+            -webkit-text-stroke: 3px #000;
+            z-index: -1;
+        }
+        .glitch::after {
+            animation: glitch2 2.5s infinite;
+            color: var(--accent3);
+            -webkit-text-stroke: 3px #000;
+            z-index: -2;
+        }
+
+        @keyframes glitch1 {
+            0%,100% { transform: translate(0); }
+            20%     { transform: translate(-3px,  2px); }
+            40%     { transform: translate(-2px, -2px); }
+            60%     { transform: translate( 3px,  2px); }
+            80%     { transform: translate( 2px, -2px); }
+        }
+        @keyframes glitch2 {
+            0%,100% { transform: translate(0); }
+            20%     { transform: translate( 3px, -2px); }
+            40%     { transform: translate( 2px,  2px); }
+            60%     { transform: translate(-3px, -2px); }
+            80%     { transform: translate(-2px,  2px); }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #fff;
+            -webkit-text-stroke: 1.5px #000;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 2rem;
+            font-family: 'Permanent Marker', cursive;
+            transform: rotate(-1deg);
+            display: inline-block;
+        }
+
+        .hero p[style] { color: #111 !important; font-weight: 600; text-shadow: 1px 1px 0 rgba(255,255,255,0.4); }
+
+        .links { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
+
+        /* graffiti bubble buttons */
+        .link-btn {
+            padding: 1rem 2rem;
+            background: var(--accent);
+            border: 3px solid #000;
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-family: 'Permanent Marker', cursive;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: 4px 4px 0 #000;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        /* spray-paint colour wash on hover */
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent2);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s cubic-bezier(0.7,0,0.3,1);
+            z-index: 0;
+        }
+        .link-btn::after {
+            content: attr(data-label);
+            position: relative;
+            z-index: 1;
+        }
+        .link-btn span { position: relative; z-index: 1; }
+
+        .link-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 #000, 8px 8px 0 var(--accent2);
+            color: #fff;
+        }
+        .link-btn:hover::before { transform: scaleX(1); }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem; left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #000;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100% { transform: translateX(-50%) translateY(0); }
+            50%     { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ── Sections ── */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            z-index: 1;
+        }
+        section::before { content: none; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 3rem;
+            font-family: 'Permanent Marker', cursive;
+            color: var(--accent);
+            -webkit-text-stroke: 3px #000;
+            text-shadow: 4px 4px 0 #000, 0 0 30px rgba(255,215,0,0.3);
+            transform: rotate(-1deg);
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 0;
+            width: 100%; height: 5px;
+            background: #000;
+            box-shadow: 3px 3px 0 var(--accent2);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        @keyframes slideIn { to { transform: scaleX(1); } }
+
+        /* ── Project Cards ── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: var(--dark);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 2rem;
+            border: 3px solid #000;
+            box-shadow: 5px 5px 0 #000;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+        }
+
+        /* spray sweep shimmer on hover */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -110%;
+            width: 100%; height: 100%;
+            background: linear-gradient(105deg, transparent 35%, rgba(255,215,0,0.08) 55%, transparent 75%);
+            transition: left 0.45s cubic-bezier(0.7,0,0.3,1);
+        }
+        .project-card::after { content: none; }
+
+        .project-card:hover::before { left: 110%; }
+        .project-card:hover {
+            transform: translate(-3px, -5px);
+            box-shadow:
+                8px 8px 0 #000,
+                10px 10px 0 var(--accent2),
+                12px 12px 0 var(--accent3);
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent);
+            color: #000;
+            font-size: 0.78rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-shadow: 0.05em;
+            transform: rotate(-2deg);
+            border: 2px solid #000;
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-family: 'Permanent Marker', cursive;
+            -webkit-text-stroke: 1px #000;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .project-card p { color: #ccc; margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .tech-tag {
+            padding: 0.25rem 0.7rem;
+            background: transparent;
+            border: 2px solid var(--accent2);
+            color: var(--accent2);
+            font-size: 0.72rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        /* ── About ── */
+        .about-content {
+            max-width: 800px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            background: var(--dark);
+            backdrop-filter: blur(6px);
+            padding: 1.2rem 1.5rem;
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            color: #ddd;
+        }
+
+        /* ── Footer ── */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: rgba(4, 2, 10, 0.92);
+            border-top: 3px solid #000;
+            box-shadow: 0 -4px 0 var(--accent);
+        }
+
+        footer p { color: #999; }
+
+        footer a { color: var(--accent); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        /* ── CJK name fonts + write-in animation ── */
+        .kr-name {
+            font-family: 'Nanum Brush Script', cursive !important;
+            font-size: clamp(3.5rem, 11vw, 8rem) !important;
+            letter-spacing: 0.05em !important;
+        }
+        .zh-name {
+            font-family: 'Ma Shan Zheng', cursive !important;
+            font-size: clamp(3.5rem, 11vw, 8rem) !important;
+            letter-spacing: 0.1em !important;
+        }
+        /* per-character write-in done via JS spans */
+        .name-char {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(8px);
+            transition: opacity 0.22s ease, filter 0.22s ease, transform 0.25s ease;
+        }
+        .name-char.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* ── Ink blot splatter ── */
+        .inkblot {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: blotSplat 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+        }
+        @keyframes blotSplat {
+            0%   { transform: translate(-50%, -50%) scale(0)    rotate(var(--rot)); opacity: 1; }
+            35%  { transform: translate(-50%, -50%) scale(1.15) rotate(var(--rot)); opacity: 1; }
+            65%  { transform: translate(-50%, -50%) scale(1)    rotate(var(--rot)); opacity: 0.85; }
+            100% { transform: translate(-50%, -50%) scale(0.9)  rotate(var(--rot)); opacity: 0; }
+        }
+
+        .inkdrop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 50% 50% 65% 35% / 60% 50% 50% 40%;
+            animation: dropSplat 0.55s ease-out forwards;
+        }
+        @keyframes dropSplat {
+            0%   { transform: translate(0, 0) scale(0); opacity: 1; }
+            55%  { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0.9; }
+            100% { transform: translate(var(--dx), calc(var(--dy) + 18px)) scale(0.5); opacity: 0; }
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; }
+            .links { flex-direction: column; }
+            h1 { font-size: 3rem; }
+            nav { gap: 1.2rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+    <div class="streak streak-1"></div>
+    <div class="streak streak-2"></div>
+    <div class="streak streak-3"></div>
+    <div class="streak streak-4"></div>
+    <div class="streak streak-5"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <nav>
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1><span class="glitch" data-text="Joshua Yoon" id="nameRotate">Joshua Yoon</span></h1>
+            <p class="subtitle">CS & Math @ UIUC | Duke ML Research | Building Cool Stuff</p>
+            <p style="font-size: 1.1rem; max-width: 600px; color: #999;">Computer Science and Mathematics student at Illinois. Research at Duke's Applied ML Lab. USACO Gold. Interested in ML, systems, and hardware acceleration.</p>
+
+            <div class="links">
+                <a href="#work" class="link-btn">View Work</a>
+                <a href="resume.pdf" class="link-btn" target="_blank">Resume</a>
+                <a href="https://github.com/dbstjrgus" class="link-btn" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/joshua-yoon-99265b381" class="link-btn" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- Work & Research -->
+    <section id="work">
+        <div class="container">
+            <h2>Work & Research</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-tag">Research</span>
+                    <h3>Applied ML at Duke University</h3>
+                    <p>Optimized 15+ ML algorithms across large-scale geographic and socioeconomic datasets. Processed 1,900+ surveys spanning 1,500+ subnational regions and 60+ data types. Developed preprocessing pipelines and statistical models to improve interpretability of complex economic indicators.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">Data Analysis</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Internship</span>
+                    <h3>Software Engineering @ PRSONAS</h3>
+                    <p>Tested and validated 3 AI-interaction products for real-world deployments. Executed internal QA scripts across multiple environments and collaborated with dev teams to identify performance limitations and improve prototype stability.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">QA Testing</span>
+                        <span class="tech-tag">AI Systems</span>
+                        <span class="tech-tag">AzureDevOps</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Programming</span>
+                    <h3>DARC SIDE Robotics Team</h3>
+                    <p>Developed embedded subsystems and autonomous routines in Java for competitive robotics. Managed 35,000+ lines of time-critical robot control code across drivetrain, vision, and actuator subsystems. Contributed to state runner-up finish.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Embedded Systems</span>
+                        <span class="tech-tag">Computer Vision</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Engineering</span>
+                    <h3>Physics Simulation Engineer @ Aeroptera</h3>
+                    <p>Created and maintained 20+ physics-based simulation environments for a prototype drone to support control system design and validation. Developed flight dynamics, actuator models, and environmental effects. Designed and executed 100+ control-system test cases emphasizing flight physics, numerical integration, and stability.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Physics Simulation</span>
+                        <span class="tech-tag">Control Systems</span>
+                        <span class="tech-tag">Drones</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Engineering</span>
+                    <h3>Embedded Systems Engineer @ Illini EV Concept</h3>
+                    <p>Working on an onboard camera monitoring system using STM32 microcontrollers and OV2640/UVC cameras. Interfacing camera hardware via DCMI, DMA, and I2C for real-time image capture. Integrated LCD display pipelines, CAN communication, and USB-based data transfer.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">STM32</span>
+                        <span class="tech-tag">Embedded C</span>
+                        <span class="tech-tag">CAN Bus</span>
+                        <span class="tech-tag">I2C / DMA</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Technical</span>
+                    <h3>Electric Technician @ Forge Fencing</h3>
+                    <p>Repaired and maintained electrical fencing equipment and scoring systems across 60+ competitive tournaments. Ensured reliability and safety of rewired blades, body cords, and circuitry used by youth and adult athletes.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Electrical Systems</span>
+                        <span class="tech-tag">Equipment Maintenance</span>
+                        <span class="tech-tag">Safety</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-tag">Project</span>
+                    <h3>ICompressor</h3>
+                    <p>Cross-platform filesystem utility that traverses directory trees to identify and rank dormant files by last-modified time, size, and type. Exposes REST endpoints via a Boost.Beast HTTP server for querying, compressing, and deleting files. Integrated Huffman coding pipeline to archive selected files into mirrored directory trees.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">POSIX / Win32</span>
+                        <span class="tech-tag">Boost.Beast</span>
+                        <span class="tech-tag">Huffman</span>
+                        <span class="tech-tag">CMake</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Project</span>
+                    <h3>Sentinel Auth</h3>
+                    <p>Policy gateway for autonomous AI agents built with FastAPI and PostgreSQL. Intercepts every agent action and evaluates it against developer-defined rules before allowing execution. Enforces spend limits, HTTP method allowlists, and rate limits. Integrates a Solana-backed audit trail — actions over $1,000 trigger a cryptographic wallet signature challenge.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Solana</span>
+                        <span class="tech-tag">Web3</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Project</span>
+                    <h3>Brain Wave Spike Detection & FPGA</h3>
+                    <p>Built neural spike detection system for EEG signals using signal processing and ML. Applied int8 quantization to reduce model size. Implemented CNN inference modules in SystemVerilog for FPGA acceleration with optimized low-latency real-time execution.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">SystemVerilog</span>
+                        <span class="tech-tag">CNN</span>
+                        <span class="tech-tag">FPGA</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Project</span>
+                    <h3>Real-time Stock Predictor API</h3>
+                    <p>High-performance C++ system implementing moving averages, spike detection, and kd-tree structures for real-time stock data. Benchmarked throughput, latency, and memory usage for analysis and visualization.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Data Structures</span>
+                        <span class="tech-tag">Algorithms</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <span class="project-tag">Project</span>
+                    <h3>Gomoku AI Engine</h3>
+                    <p>Implemented Monte Carlo Tree Search engine guided by a convolutional neural network to play Gomoku. Trained on custom dataset, optimizing move selection and improving performance against baseline algorithms.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">CNN</span>
+                        <span class="tech-tag">MCTS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <h2>About</h2>
+            <div class="about-content">
+                <p>CS and Mathematics undergrad at UIUC with a 4.0. Currently doing ML research at Duke's Applied Machine Learning Lab, working with large-scale socioeconomic datasets. Also building physics simulations at Aeroptera and embedded systems at Illini EV Concept.</p>
+                <p>When I'm not coding, you'll find me playing clarinet, fencing foil, or obsessively perfecting yet another pasta recipe on my quest to master them all.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
+    </footer>
+
+    <script>
+        // ── Ink splatter on click ──
+        const blotColors = ['#ffd700','#ff2090','#00d4ff','#ff6600','#cc00ff','#ffffff'];
+
+        function spawnInkBlot(x, y) {
+            const color = blotColors[Math.floor(Math.random() * blotColors.length)];
+
+            // main blob
+            const blot = document.createElement('div');
+            blot.className = 'inkblot';
+            blot.style.left = x + 'px';
+            blot.style.top  = y + 'px';
+            blot.style.backgroundColor = color;
+            const w = 48 + Math.random() * 44, h = 38 + Math.random() * 36;
+            blot.style.width  = w + 'px';
+            blot.style.height = h + 'px';
+            const r = () => (30 + Math.random() * 40 | 0);
+            blot.style.borderRadius = `${r()}% ${r()}% ${r()}% ${r()}% / ${r()}% ${r()}% ${r()}% ${r()}%`;
+            blot.style.setProperty('--rot', (Math.random() * 360 | 0) + 'deg');
+            document.body.appendChild(blot);
+            setTimeout(() => blot.remove(), 700);
+
+            // satellite droplets
+            for (let i = 0; i < 8; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'inkdrop';
+                const angle = Math.random() * Math.PI * 2;
+                const dist  = 28 + Math.random() * 58;
+                const sz    = 4 + Math.random() * 11;
+                drop.style.left            = x + 'px';
+                drop.style.top             = y + 'px';
+                drop.style.width           = sz + 'px';
+                drop.style.height          = sz * (1.1 + Math.random() * 0.9) + 'px';
+                drop.style.backgroundColor = color;
+                drop.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+                drop.style.setProperty('--dy', (Math.sin(angle) * dist) + 'px');
+                drop.style.animationDelay  = (Math.random() * 0.07) + 's';
+                document.body.appendChild(drop);
+                setTimeout(() => drop.remove(), 700);
+            }
+        }
+
+        document.addEventListener('click', (e) => spawnInkBlot(e.clientX, e.clientY));
+
+        // ── Name rotation with character-by-character write-in ──
+        const names     = ['Joshua Yoon', '윤석현', 'seokhyun', 'dbstjrgus', '11127', '尹锡铉'];
+        const nameFonts = { '윤석현': 'kr-name', '尹锡铉': 'zh-name' };
+        let nameIdx = 0;
+        const nameEl = document.getElementById('nameRotate');
+
+        function animateWriteName(text, fontClass) {
+            // Remove glitch so pseudo-elements don't overlay the reveal
+            nameEl.classList.remove('glitch', 'kr-name', 'zh-name');
+            nameEl.setAttribute('data-text', text);
+            if (fontClass) nameEl.classList.add(fontClass);
+
+            // Build char spans
+            nameEl.innerHTML = '';
+            const isCJK = /[가-힯一-鿿]/.test(text);
+            const charDelay = isCJK ? 160 : 90; // slower per-stroke for CJK
+
+            [...text].forEach((ch, i) => {
+                const span = document.createElement('span');
+                span.className = 'name-char';
+                span.textContent = ch === ' ' ? ' ' : ch;
+                nameEl.appendChild(span);
+                // stagger each character visible
+                setTimeout(() => span.classList.add('visible'), i * charDelay + 30);
+            });
+
+            // After all chars are in, restore glitch state
+            const total = text.length * charDelay + 400;
+            setTimeout(() => {
+                nameEl.textContent = text;
+                nameEl.setAttribute('data-text', text);
+                nameEl.classList.add('glitch');
+                if (fontClass) nameEl.classList.add(fontClass);
+            }, total);
+        }
+
+        setInterval(() => {
+            nameIdx = (nameIdx + 1) % names.length;
+            const newName = names[nameIdx];
+            animateWriteName(newName, nameFonts[newName] || null);
+        }, 3600);
+
+        // Cursor glow
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorGlow.style.opacity = '0.5';
+        });
+
+        (function animateGlow() {
+            glowX += (mouseX - glowX) * 0.1;
+            glowY += (mouseY - glowY) * 0.1;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top  = glowY + 'px';
+            requestAnimationFrame(animateGlow);
+        })();
+
+        // Scroll fade-in for cards
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, i * 100);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
