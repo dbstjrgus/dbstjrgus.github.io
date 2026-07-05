@@ -29,27 +29,19 @@
             color: #f0f0f0;
             line-height: 1.6;
             overflow-x: hidden;
-            /* weathered concrete wall at night: neon haze, mottled staining, shadowed edges */
-            background:
-                radial-gradient(ellipse 70% 50% at 80%  0%, rgba(255, 140, 66, 0.07) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 10% 95%, rgba( 78, 205, 196, 0.06) 0%, transparent 60%),
-                radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(0, 0, 0, 0.55) 100%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)'/%3E%3C/svg%3E"),
-                linear-gradient(170deg, #26222a 0%, #1c1920 55%, #141217 100%);
-            background-size: auto, auto, auto, 420px 420px, auto;
-            background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+            background: #3a1660; /* fallback shown until JS sets the live gradient */
         }
 
-        /* canvas grain over the wall */
-        .grain {
+        /* fixed, viewport-filling gradient — hue shifts as you scroll, no texture */
+        .wall {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.14;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
-            background-size: 300px 300px;
-            mix-blend-mode: multiply;
+            background: linear-gradient(160deg,
+                hsl(var(--h1, 20) 88% 60%) 0%,
+                hsl(var(--h2, 320) 82% 54%) 50%,
+                hsl(var(--h3, 250) 85% 56%) 100%);
         }
 
         /* ── Graffiti doodles (parallax layer) ── */
@@ -731,7 +723,7 @@
         </defs>
     </svg>
 
-    <div class="grain"></div>
+    <div class="wall"></div>
 
     <!-- graffiti pieces, parallax on scroll — few and deliberate -->
     <div class="doodles" aria-hidden="true">
@@ -1140,6 +1132,7 @@
 
         // ══ Scroll-driven effects: progress bar, intro zoom-out hub, doodle parallax, horizontal gallery ══
         const progressEl = document.getElementById('scrollProgress');
+        const wallEl      = document.querySelector('.wall');
         const intro      = document.querySelector('.intro');
         const heroCore   = document.getElementById('heroCore');
         const orbit      = document.getElementById('orbit');
@@ -1167,7 +1160,14 @@
                 const docH = document.documentElement.scrollHeight - window.innerHeight;
 
                 // progress bar
-                progressEl.style.transform = `scaleX(${docH ? sy / docH : 0})`;
+                const frac = docH ? sy / docH : 0;
+                progressEl.style.transform = `scaleX(${frac})`;
+
+                // wall gradient: sweeps through the spray-paint spectrum as you scroll
+                const baseHue = 20 + frac * 230; // orange (top) -> violet/blue (bottom)
+                wallEl.style.setProperty('--h1', (((baseHue - 40) % 360 + 360) % 360).toFixed(0));
+                wallEl.style.setProperty('--h2', (baseHue % 360).toFixed(0));
+                wallEl.style.setProperty('--h3', ((baseHue + 60) % 360).toFixed(0));
 
                 // intro: zoom out + swirl the nav tabs in around the name
                 const introRange = intro.offsetHeight - window.innerHeight;

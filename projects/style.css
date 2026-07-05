@@ -19,25 +19,18 @@ body {
     line-height: 1.7;
     overflow-x: hidden;
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse 70% 50% at 80%  0%, rgba(255, 140, 66, 0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 10% 95%, rgba( 78, 205, 196, 0.06) 0%, transparent 60%),
-        radial-gradient(ellipse 120% 90% at 50% 38%, transparent 50%, rgba(0, 0, 0, 0.55) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23m)'/%3E%3C/svg%3E"),
-        linear-gradient(170deg, #26222a 0%, #1c1920 55%, #141217 100%);
-    background-size: auto, auto, auto, 420px 420px, auto;
-    background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
 }
 
-.grain {
+/* fixed, viewport-filling gradient — hue shifts as you scroll, no texture */
+.wall {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.12;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
-    background-size: 300px 300px;
-    mix-blend-mode: multiply;
+    background: linear-gradient(160deg,
+        hsl(var(--h1, 20) 88% 60%) 0%,
+        hsl(var(--h2, 320) 82% 54%) 50%,
+        hsl(var(--h3, 250) 85% 56%) 100%);
 }
 
 /* ── Nav ── */

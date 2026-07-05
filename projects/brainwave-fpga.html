@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="grain"></div>
+    <div class="wall"></div>
 
     <nav>
         <a href="../index.html" class="nav-logo">JY ✦</a>
@@ -56,5 +56,18 @@
     <footer>
         <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
     </footer>
+    <script>
+        const wallEl = document.querySelector(".wall");
+        function tintWall() {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const frac = docH ? window.scrollY / docH : 0;
+            const baseHue = 20 + frac * 230;
+            wallEl.style.setProperty("--h1", (((baseHue - 40) % 360 + 360) % 360).toFixed(0));
+            wallEl.style.setProperty("--h2", (baseHue % 360).toFixed(0));
+            wallEl.style.setProperty("--h3", ((baseHue + 60) % 360).toFixed(0));
+        }
+        window.addEventListener("scroll", tintWall, { passive: true });
+        tintWall();
+    </script>
 </body>
 </html>
