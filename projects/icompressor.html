@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICompressor — Joshua Yoon</title>
+    <meta name="description" content="ICompressor — cross-platform dormant-file finder and Huffman archiver in C++.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+
+    <nav>
+        <a href="../index.html" class="nav-logo">JY ✦</a>
+        <a href="../index.html#projects" class="back">← all projects</a>
+    </nav>
+
+    <header class="proj-hero">
+        <span class="project-tag">C++ · Systems · 2025</span>
+        <h1>ICompressor</h1>
+        <p class="tagline">A cross-platform filesystem utility that hunts down the files you forgot about — then compresses or clears them out through a REST API.</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2>Overview</h2>
+            <p>Every machine accumulates digital dust: files untouched for years, quietly eating disk space. ICompressor traverses entire directory trees, identifies dormant files, and ranks them by last-modified time, size, and file type — so you can decide what to archive and what to delete.</p>
+            <p>It runs natively on Windows, Linux, and macOS, using POSIX <code>dirent</code> on Unix-like systems and the Win32 <code>FindFirstFile</code> API on Windows.</p>
+        </section>
+
+        <section class="panel">
+            <h2>How it works</h2>
+            <ul>
+                <li>Directory traversal engine walks the filesystem tree with platform-native APIs, collecting metadata for every file it visits.</li>
+                <li>Ranking layer scores files by dormancy — a blend of last-modified age, size on disk, and file type.</li>
+                <li>A Boost.Beast HTTP server exposes REST endpoints — <code>/recommendations</code>, <code>/archive</code>, and <code>/delete</code> — so the whole pipeline is scriptable and programmatic.</li>
+                <li>Selected files flow through a Huffman coding compression pipeline, with structured output written to mirrored directory trees that preserve the original layout.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">POSIX dirent</span>
+                <span class="tech-tag">Win32 API</span>
+                <span class="tech-tag">Boost.Beast</span>
+                <span class="tech-tag">HTTP / REST</span>
+                <span class="tech-tag">Huffman Compression</span>
+                <span class="tech-tag">CMake</span>
+            </div>
+        </section>
+
+        <a class="link-btn" href="../index.html#projects">← Back to the wall</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
+    </footer>
+</body>
+</html>

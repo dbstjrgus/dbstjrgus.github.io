@@ -9,19 +9,17 @@
     <meta property="og:description" content="CS & Math @ UIUC | Duke ML Research | Building Cool Stuff">
     <meta property="og:type" content="website">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nanum+Brush+Script&family=Ma+Shan+Zheng&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nanum+Brush+Script&family=Ma+Shan+Zheng&family=Tilt+Neon&family=Neonderthaw&display=swap');
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --accent:  #ffd700;   /* yellow  */
-            --accent2: #ff2090;   /* hot pink */
-            --accent3: #00d4ff;   /* cyan    */
-            --dark:    rgba(6, 4, 14, 0.88);
+            --orange: #ff8c42;
+            --teal:   #4ecdc4;
+            --cream:  #f2e9d8;
+            --berry:  #d94f6b;
+            --ink:    #0c0817;
+            --dark:   rgba(10, 6, 20, 0.88);
         }
 
         html { scroll-behavior: smooth; }
@@ -31,156 +29,189 @@
             color: #f0f0f0;
             line-height: 1.6;
             overflow-x: hidden;
-            /* spray-paint wall: warm amber base, overlapping colour blasts */
+            /* dark brick wall at night with faint neon haze */
             background:
-                radial-gradient(ellipse 70% 55% at  5% 10%, rgba(255, 90,  0, 0.92) 0%, transparent 65%),
-                radial-gradient(ellipse 55% 50% at 92%  8%, rgba(220,  0,110, 0.88) 0%, transparent 62%),
-                radial-gradient(ellipse 60% 45% at 10% 80%, rgba( 10,130,255, 0.82) 0%, transparent 62%),
-                radial-gradient(ellipse 50% 55% at 90% 78%, rgba(110,  0,200, 0.78) 0%, transparent 60%),
-                radial-gradient(ellipse 80% 60% at 48% 48%, rgba(255,190,  0, 0.90) 0%, transparent 68%),
-                radial-gradient(ellipse 45% 42% at 62% 22%, rgba(255, 40,160, 0.72) 0%, transparent 58%),
-                radial-gradient(ellipse 50% 38% at 28% 35%, rgba(  0,200, 80, 0.55) 0%, transparent 55%),
-                #b86000;
+                radial-gradient(ellipse 70% 50% at 80%  0%, rgba(255, 140, 66, 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 10% 95%, rgba( 78, 205, 196, 0.06) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='128'%3E%3Crect width='256' height='128' fill='%23241a13'/%3E%3Crect x='3' y='3' width='122' height='58' rx='2' fill='%233e2b1e'/%3E%3Crect x='131' y='3' width='122' height='58' rx='2' fill='%23382718'/%3E%3Crect x='-61' y='67' width='122' height='58' rx='2' fill='%23422e20'/%3E%3Crect x='67' y='67' width='122' height='58' rx='2' fill='%23362419'/%3E%3Crect x='195' y='67' width='122' height='58' rx='2' fill='%233b2a1c'/%3E%3C/svg%3E"),
+                #241a13;
+            background-size: auto, auto, 256px 128px, auto;
+            background-repeat: no-repeat, no-repeat, repeat, no-repeat;
         }
 
-        body::before, body::after { content: none; }
-
-        /* canvas-texture grain over the wall */
+        /* canvas grain over the wall */
         .grain {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
-            opacity: 0.12;
+            opacity: 0.14;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
             background-size: 300px 300px;
             mix-blend-mode: multiply;
         }
 
-        /* dark spray streaks over the wall — like black outline strokes */
-        .streak {
+        /* ── Graffiti doodles (parallax layer) ── */
+        .doodles {
             position: fixed;
-            pointer-events: none;
+            inset: 0;
             z-index: 0;
-            border-radius: 50%;
-        }
-
-        .streak-1 {
-            width: 900px; height: 26px;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.32) 30%, rgba(0,0,0,0.38) 60%, transparent);
-            top: 14%; left: -200px;
-            transform: rotate(-9deg);
-            filter: blur(3px);
-            animation: streakPulse 11s ease-in-out infinite;
-        }
-        .streak-2 {
-            width: 700px; height: 20px;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.28) 35%, rgba(0,0,0,0.33) 65%, transparent);
-            top: 40%; right: -150px;
-            transform: rotate(6deg);
-            filter: blur(2px);
-            animation: streakPulse 14s ease-in-out infinite reverse;
-        }
-        .streak-3 {
-            width: 1000px; height: 16px;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.22) 25%, rgba(0,0,0,0.28) 55%, transparent);
-            top: 65%; left: -240px;
-            transform: rotate(-5deg);
-            filter: blur(2px);
-            animation: streakPulse 17s ease-in-out infinite;
-        }
-        .streak-4 {
-            width: 600px; height: 30px;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.35) 70%, transparent);
-            top: 83%; right: -100px;
-            transform: rotate(11deg);
-            filter: blur(3px);
-            animation: streakPulse 9s ease-in-out infinite reverse;
-        }
-        .streak-5 {
-            width: 750px; height: 18px;
-            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0.30) 60%, transparent);
-            top: 52%; left: -160px;
-            transform: rotate(-16deg);
-            filter: blur(2px);
-            animation: streakPulse 13s ease-in-out infinite;
-        }
-
-        @keyframes streakPulse {
-            0%,100% { opacity: 1; }
-            40%     { opacity: 0.5; }
-            70%     { opacity: 0.8; }
-        }
-
-        /* ── Nav ── */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: flex-end;
-            gap: 2rem;
-            padding: 1.2rem 2rem;
-            background: rgba(4, 2, 10, 0.88);
-            backdrop-filter: blur(14px);
-            border-bottom: 2px solid rgba(255,215,0,0.25);
-        }
-
-        nav a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-family: 'Permanent Marker', cursive;
-            transition: color 0.2s, text-shadow 0.2s;
-        }
-        nav a:hover {
-            color: var(--accent);
-            text-shadow: 0 0 12px var(--accent), 2px 2px 0 #000;
-        }
-
-        /* ── Hero ── */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 2rem;
-            padding-top: 6rem;
-            position: relative;
+            pointer-events: none;
             overflow: hidden;
         }
 
-        .hero::before { content: none; }
+        .doodle {
+            position: absolute;
+            will-change: transform;
+        }
 
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
+        .doodle svg { display: block; overflow: visible; }
+
+        /* ── Spray click canvas ── */
+        #sprayCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+        }
+
+        /* ── Scroll progress ── */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--teal), var(--cream));
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 101;
+        }
+
+        /* ── Intro: zoom-out hub ── */
+        .intro {
+            height: 260vh;
             position: relative;
             z-index: 1;
         }
-        .hero-content::after { content: none; }
 
-        /* bubble-letter heading */
+        .intro-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero-core {
+            max-width: 760px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            will-change: transform;
+        }
+
+        /* orbiting nav tabs — swirl in as you zoom out */
+        .orbit {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* unlit LED signs mounted on the wall; they flicker on when the cursor is near */
+        .orbit-tab {
+            position: absolute;
+            top: 50%; left: 50%;
+            padding: 0.9rem 1.8rem;
+            font-family: 'Tilt Neon', sans-serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.09em;
+            text-decoration: none;
+            color: color-mix(in srgb, var(--neon, var(--orange)) 30%, #2a2733);
+            background:
+                linear-gradient(170deg, rgba(255,255,255,0.04) 0%, transparent 40%),
+                rgba(8, 6, 16, 0.88);
+            border: 3px double color-mix(in srgb, var(--neon, var(--orange)) 24%, #1a1722);
+            border-radius: 16px;
+            box-shadow:
+                inset 0 0 0 2px rgba(0, 0, 0, 0.55),
+                0 5px 16px rgba(0, 0, 0, 0.55);
+            opacity: 0;
+            transition: color 0.18s, border-color 0.18s, box-shadow 0.18s, text-shadow 0.18s;
+            transform:
+                translate(-50%, -50%)
+                rotate(calc(var(--ang) + var(--swirl, 90deg)))
+                translateX(var(--r, 60vw))
+                rotate(calc(-1 * (var(--ang) + var(--swirl, 90deg))))
+                rotate(var(--tilt, 0deg))
+                scale(var(--s, 0.5));
+            will-change: transform, opacity;
+        }
+
+        /* halo the sign casts on the bricks when lit */
+        .orbit-tab::after {
+            content: '';
+            position: absolute;
+            inset: -45px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon, var(--orange)) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .orbit.live .orbit-tab { pointer-events: auto; }
+
+        .orbit-tab.lit {
+            color: #fff;
+            border-color: var(--neon, var(--orange));
+            text-shadow:
+                0 0 4px  #fff,
+                0 0 9px  #fff,
+                0 0 18px var(--neon, var(--orange)),
+                0 0 38px var(--neon, var(--orange));
+            box-shadow:
+                inset 0 0 0 2px rgba(0, 0, 0, 0.4),
+                inset 0 0 18px color-mix(in srgb, var(--neon, var(--orange)) 30%, transparent),
+                0 0 12px var(--neon, var(--orange)),
+                0 0 34px color-mix(in srgb, var(--neon, var(--orange)) 55%, transparent),
+                0 5px 16px rgba(0, 0, 0, 0.55);
+            animation: signOn 0.7s ease-out;
+        }
+
+        .orbit-tab.lit::after { opacity: 0.16; }
+
+        /* startup stutter of a neon tube warming up */
+        @keyframes signOn {
+            0%   { filter: brightness(0.25); }
+            16%  { filter: brightness(1.55); }
+            24%  { filter: brightness(0.35); }
+            38%  { filter: brightness(1.35); }
+            46%  { filter: brightness(0.45); }
+            62%  { filter: brightness(1.15); }
+            100% { filter: brightness(1); }
+        }
+
         h1 {
             font-size: clamp(3rem, 10vw, 7rem);
             font-weight: 900;
-            margin-bottom: 1rem;
-            line-height: 0.9;
+            margin-bottom: 1.2rem;
+            line-height: 1;
             font-family: 'Permanent Marker', cursive;
-            color: var(--accent);
+            color: var(--cream);
             -webkit-text-stroke: 4px #000;
             text-shadow:
-                5px 5px 0 #c44,
-                8px 8px 0 #000,
-                0 0 40px rgba(255,215,0,0.4);
+                5px 5px 0 #000,
+                9px 9px 0 rgba(0,0,0,0.35);
             transform: rotate(-2deg);
             display: inline-block;
         }
 
-        /* glitch layers ride on top of the stroke */
         .glitch { position: relative; display: inline-block; }
 
         .glitch::before,
@@ -188,19 +219,16 @@
             content: attr(data-text);
             position: absolute;
             top: 0; left: 0;
-            color: var(--accent);
-            -webkit-text-stroke: 4px #000;
+            -webkit-text-stroke: 3px #000;
         }
         .glitch::before {
             animation: glitch1 2.5s infinite;
-            color: var(--accent2);
-            -webkit-text-stroke: 3px #000;
+            color: var(--teal);
             z-index: -1;
         }
         .glitch::after {
             animation: glitch2 2.5s infinite;
-            color: var(--accent3);
-            -webkit-text-stroke: 3px #000;
+            color: var(--orange);
             z-index: -2;
         }
 
@@ -219,6 +247,41 @@
             80%     { transform: translate(-2px,  2px); }
         }
 
+        /* CJK name fonts */
+        .kr-name {
+            font-family: 'Nanum Brush Script', cursive !important;
+            font-size: clamp(3.5rem, 11vw, 8rem) !important;
+            letter-spacing: 0.05em !important;
+        }
+        .zh-name {
+            font-family: 'Ma Shan Zheng', cursive !important;
+            font-size: clamp(3.5rem, 11vw, 8rem) !important;
+            letter-spacing: 0.1em !important;
+        }
+
+        /* stroke-drawn name: each character's outline traces itself, then fills */
+        .name-svg {
+            display: inline-block;
+            overflow: visible;
+        }
+
+        .name-svg tspan {
+            fill: transparent;
+            stroke: var(--cream);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: var(--dash, 1200);
+            stroke-dashoffset: var(--dash, 1200);
+            animation:
+                nameDraw var(--dd, 0.7s) ease-in forwards,
+                nameFill 0.5s ease forwards;
+            animation-delay: var(--d0, 0s), calc(var(--d0, 0s) + var(--dd, 0.7s) * 0.75);
+        }
+
+        @keyframes nameDraw { to { stroke-dashoffset: 0; } }
+        @keyframes nameFill { to { fill: var(--cream); } }
+
         .subtitle {
             font-size: clamp(1.2rem, 3vw, 2rem);
             color: #fff;
@@ -230,14 +293,24 @@
             display: inline-block;
         }
 
-        .hero p[style] { color: #111 !important; font-weight: 600; text-shadow: 1px 1px 0 rgba(255,255,255,0.4); }
+        .hero-blurb {
+            font-size: 1.05rem;
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--dark);
+            backdrop-filter: blur(6px);
+            border: 2px solid #000;
+            box-shadow: 4px 4px 0 #000;
+            padding: 1rem 1.4rem;
+            color: #ddd;
+            transform: rotate(-0.5deg);
+        }
 
         .links { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 3rem; }
 
-        /* graffiti bubble buttons */
         .link-btn {
             padding: 1rem 2rem;
-            background: var(--accent);
+            background: var(--orange);
             border: 3px solid #000;
             color: #000;
             text-decoration: none;
@@ -248,33 +321,28 @@
             font-family: 'Permanent Marker', cursive;
             position: relative;
             overflow: hidden;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
             box-shadow: 4px 4px 0 #000;
             clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
         }
 
-        /* spray-paint colour wash on hover */
         .link-btn::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: var(--accent2);
+            background: var(--teal);
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.25s cubic-bezier(0.7,0,0.3,1);
             z-index: 0;
         }
-        .link-btn::after {
-            content: attr(data-label);
-            position: relative;
-            z-index: 1;
-        }
+
         .link-btn span { position: relative; z-index: 1; }
 
         .link-btn:hover {
             transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 #000, 8px 8px 0 var(--accent2);
-            color: #fff;
+            box-shadow: 6px 6px 0 #000, 8px 8px 0 var(--teal);
+            color: #000;
         }
         .link-btn:hover::before { transform: scaleX(1); }
 
@@ -282,10 +350,18 @@
             position: absolute;
             bottom: 2rem; left: 50%;
             transform: translateX(-50%);
-            font-size: 2rem;
-            color: #000;
-            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1rem;
+            color: #fff;
+            -webkit-text-stroke: 0.5px #000;
+            text-shadow: 2px 2px 0 #000;
+            text-align: center;
             animation: bounce 2s infinite;
+        }
+        .scroll-indicator::after {
+            content: '↓';
+            display: block;
+            font-size: 1.6rem;
         }
 
         @keyframes bounce {
@@ -293,48 +369,158 @@
             50%     { transform: translateX(-50%) translateY(10px); }
         }
 
+        /* ── Marquee strip ── */
+        .marquee {
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            background: var(--ink);
+            border-top: 3px solid #000;
+            border-bottom: 3px solid #000;
+            padding: 0.8rem 0;
+            transform: rotate(-1.5deg) scale(1.04);
+            box-shadow: 0 6px 0 rgba(0,0,0,0.35);
+        }
+
+        .marquee-inner {
+            display: flex;
+            gap: 3rem;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .marquee-inner span      { color: var(--orange); }
+        .marquee-inner span:nth-child(3n)   { color: var(--teal); }
+        .marquee-inner span:nth-child(3n+1) { color: var(--cream); }
+
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
         /* ── Sections ── */
         section {
-            min-height: 100vh;
-            padding: 6rem 2rem 4rem;
+            padding: 7rem 2rem 5rem;
             position: relative;
             z-index: 1;
         }
-        section::before { content: none; }
 
         .container { max-width: 1200px; margin: 0 auto; }
 
         h2 {
             font-size: clamp(2.5rem, 6vw, 4rem);
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
             font-family: 'Permanent Marker', cursive;
-            color: var(--accent);
+            color: var(--orange);
             -webkit-text-stroke: 3px #000;
-            text-shadow: 4px 4px 0 #000, 0 0 30px rgba(255,215,0,0.3);
+            text-shadow: 4px 4px 0 #000;
             transform: rotate(-1deg);
             display: inline-block;
             position: relative;
         }
 
+        /* LED neon sign banners — cursive glass tubes, mounted dark, flicker on in view */
+        h2.neon {
+            font-family: 'Neonderthaw', cursive;
+            font-size: clamp(3.2rem, 8vw, 5.5rem);
+            font-weight: 400;
+            -webkit-text-stroke: 0;
+            color: #4c4657;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+            transform: rotate(-2deg);
+        }
+
+        /* neon signs don't drip paint */
+        h2.neon::before { content: none; }
+
+        /* underline is the tube — dark glass until powered */
+        h2.neon::after {
+            height: 3px;
+            border-radius: 3px;
+            background: #3c3745;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        h2.neon.on {
+            color: #fff;
+            /* classic tube stack: hot white core, tight white bloom, wide colored halo */
+            text-shadow:
+                0 0 5px  #fff,
+                0 0 11px #fff,
+                0 0 22px var(--neon, var(--orange)),
+                0 0 44px var(--neon, var(--orange)),
+                0 0 88px var(--neon, var(--orange));
+            animation: signOn 1.1s ease-out, neonFlicker 7s linear 1.2s infinite;
+        }
+
+        /* light spilling onto the bricks behind the sign */
+        h2.neon.on::before {
+            content: '';
+            position: absolute;
+            inset: -55% -25%;
+            width: auto; height: auto;
+            border-radius: 50%;
+            background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--neon, var(--orange)) 0%, transparent 70%);
+            box-shadow: none;
+            opacity: 0.13;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h2.neon.on::after {
+            background: #fff;
+            box-shadow:
+                0 0 6px  #fff,
+                0 0 14px var(--neon, var(--orange)),
+                0 0 30px var(--neon, var(--orange));
+            animation: slideIn 0.8s ease forwards, signOn 1.1s ease-out, neonFlicker 7s linear 1.2s infinite;
+        }
+
+        /* irregular electrical flicker */
+        @keyframes neonFlicker {
+            0%, 6.8%, 7.6%, 41.8%, 43.6%, 44.2%, 100% { opacity: 1; }
+            7%    { opacity: 0.4; }
+            7.3%  { opacity: 0.85; }
+            42.2% { opacity: 0.55; }
+            43%   { opacity: 0.9; }
+            44%   { opacity: 0.7; }
+        }
+
+        /* underline + paint drips */
         h2::after {
             content: '';
             position: absolute;
             bottom: -10px; left: 0;
             width: 100%; height: 5px;
             background: #000;
-            box-shadow: 3px 3px 0 var(--accent2);
-            transform: scaleX(0);
-            transform-origin: left;
-            animation: slideIn 0.8s ease forwards;
+            box-shadow: 3px 3px 0 var(--teal);
+        }
+        h2::before {
+            content: '';
+            position: absolute;
+            bottom: -34px; left: 18%;
+            width: 6px; height: 26px;
+            border-radius: 0 0 6px 6px;
+            background: #000;
+            box-shadow: 42px -8px 0 -1px #000;
         }
 
-        @keyframes slideIn { to { transform: scaleX(1); } }
+        /* ── Reveal-on-scroll ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(46px) rotate(var(--tilt, 0deg)) scale(0.97);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+        }
 
-        /* ── Project Cards ── */
+        /* ── Cards ── */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
             margin-top: 2rem;
         }
 
@@ -351,36 +537,38 @@
             clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
         }
 
-        /* spray sweep shimmer on hover */
+        /* sticker tilt — like slaps on a wall */
+        .projects-grid .project-card:nth-child(3n)   { --tilt:  0.8deg; }
+        .projects-grid .project-card:nth-child(3n+1) { --tilt: -0.9deg; }
+        .projects-grid .project-card:nth-child(3n+2) { --tilt:  0.4deg; }
+
         .project-card::before {
             content: '';
             position: absolute;
             top: 0; left: -110%;
             width: 100%; height: 100%;
-            background: linear-gradient(105deg, transparent 35%, rgba(255,215,0,0.08) 55%, transparent 75%);
+            background: linear-gradient(105deg, transparent 35%, rgba(242,233,216,0.07) 55%, transparent 75%);
             transition: left 0.45s cubic-bezier(0.7,0,0.3,1);
         }
-        .project-card::after { content: none; }
 
         .project-card:hover::before { left: 110%; }
         .project-card:hover {
-            transform: translate(-3px, -5px);
+            transform: translate(-3px, -5px) rotate(var(--tilt, 0deg));
             box-shadow:
                 8px 8px 0 #000,
-                10px 10px 0 var(--accent2),
-                12px 12px 0 var(--accent3);
+                10px 10px 0 var(--teal),
+                12px 12px 0 var(--cream);
         }
 
         .project-tag {
             display: inline-block;
             padding: 0.3rem 0.8rem;
-            background: var(--accent);
+            background: var(--orange);
             color: #000;
             font-size: 0.78rem;
             font-weight: 900;
             margin-bottom: 1rem;
             text-transform: uppercase;
-            letter-shadow: 0.05em;
             transform: rotate(-2deg);
             border: 2px solid #000;
             box-shadow: 2px 2px 0 #000;
@@ -389,7 +577,7 @@
         .project-card h3 {
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            color: var(--accent);
+            color: var(--orange);
             font-family: 'Permanent Marker', cursive;
             -webkit-text-stroke: 1px #000;
             text-shadow: 2px 2px 0 #000;
@@ -402,11 +590,66 @@
         .tech-tag {
             padding: 0.25rem 0.7rem;
             background: transparent;
-            border: 2px solid var(--accent2);
-            color: var(--accent2);
+            border: 2px solid var(--cream);
+            color: var(--cream);
             font-size: 0.72rem;
             font-weight: 700;
             box-shadow: 2px 2px 0 #000;
+        }
+
+        .card-link {
+            display: inline-block;
+            margin-top: 1.2rem;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1rem;
+            color: var(--orange);
+            text-decoration: none;
+            -webkit-text-stroke: 0.5px #000;
+            text-shadow: 2px 2px 0 #000;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .card-link:hover {
+            color: var(--teal);
+            transform: translateX(4px) rotate(-1deg);
+        }
+
+        /* ── Horizontal-scroll projects ── */
+        .hscroll { padding: 0; }
+
+        .hscroll-sticky {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            padding: 6rem 0 2rem;
+        }
+
+        .hscroll-sticky h2 { margin-left: 2rem; margin-bottom: 2.5rem; }
+
+        .hscroll-track {
+            display: flex;
+            gap: 2.5rem;
+            padding: 0 2rem 1rem;
+            width: max-content;
+            will-change: transform;
+        }
+
+        .hscroll-track .project-card {
+            width: min(420px, 82vw);
+            flex-shrink: 0;
+        }
+
+        .hscroll-hint {
+            margin-left: 2rem;
+            margin-top: 1.5rem;
+            font-family: 'Permanent Marker', cursive;
+            color: #fff;
+            -webkit-text-stroke: 0.5px #000;
+            text-shadow: 2px 2px 0 #000;
+            opacity: 0.85;
         }
 
         /* ── About ── */
@@ -425,133 +668,145 @@
             box-shadow: 4px 4px 0 #000;
             color: #ddd;
         }
+        .about-content p:nth-child(1) { --tilt: -0.6deg; }
+        .about-content p:nth-child(2) { --tilt:  0.7deg; }
 
         /* ── Footer ── */
         footer {
             padding: 3rem 2rem;
             text-align: center;
-            background: rgba(4, 2, 10, 0.92);
+            background: rgba(6, 4, 14, 0.92);
             border-top: 3px solid #000;
-            box-shadow: 0 -4px 0 var(--accent);
+            box-shadow: 0 -4px 0 var(--orange);
+            position: relative;
+            z-index: 1;
         }
 
         footer p { color: #999; }
-
-        footer a { color: var(--accent); text-decoration: none; }
+        footer a { color: var(--orange); text-decoration: none; }
         footer a:hover { text-decoration: underline; }
-
-        /* ── CJK name fonts + write-in animation ── */
-        .kr-name {
-            font-family: 'Nanum Brush Script', cursive !important;
-            font-size: clamp(3.5rem, 11vw, 8rem) !important;
-            letter-spacing: 0.05em !important;
-        }
-        .zh-name {
-            font-family: 'Ma Shan Zheng', cursive !important;
-            font-size: clamp(3.5rem, 11vw, 8rem) !important;
-            letter-spacing: 0.1em !important;
-        }
-        /* per-character write-in done via JS spans */
-        .name-char {
-            display: inline-block;
-            opacity: 0;
-            filter: blur(8px);
-            transform: translateY(8px);
-            transition: opacity 0.22s ease, filter 0.22s ease, transform 0.25s ease;
-        }
-        .name-char.visible {
-            opacity: 1;
-            filter: blur(0);
-            transform: translateY(0);
-        }
-
-        /* ── Ink blot splatter ── */
-        .inkblot {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            animation: blotSplat 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
-        }
-        @keyframes blotSplat {
-            0%   { transform: translate(-50%, -50%) scale(0)    rotate(var(--rot)); opacity: 1; }
-            35%  { transform: translate(-50%, -50%) scale(1.15) rotate(var(--rot)); opacity: 1; }
-            65%  { transform: translate(-50%, -50%) scale(1)    rotate(var(--rot)); opacity: 0.85; }
-            100% { transform: translate(-50%, -50%) scale(0.9)  rotate(var(--rot)); opacity: 0; }
-        }
-
-        .inkdrop {
-            position: fixed;
-            pointer-events: none;
-            z-index: 9999;
-            border-radius: 50% 50% 65% 35% / 60% 50% 50% 40%;
-            animation: dropSplat 0.55s ease-out forwards;
-        }
-        @keyframes dropSplat {
-            0%   { transform: translate(0, 0) scale(0); opacity: 1; }
-            55%  { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0.9; }
-            100% { transform: translate(var(--dx), calc(var(--dy) + 18px)) scale(0.5); opacity: 0; }
-        }
-
-        .cursor-glow {
-            position: fixed;
-            width: 20px; height: 20px;
-            border-radius: 50%;
-            background: var(--accent);
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.3s;
-            z-index: 9999;
-            mix-blend-mode: difference;
-            transform: translate(-50%, -50%);
-        }
 
         /* ── Responsive ── */
         @media (max-width: 768px) {
             .projects-grid { grid-template-columns: 1fr; }
             .links { flex-direction: column; }
-            h1 { font-size: 3rem; }
-            nav { gap: 1.2rem; padding: 1rem; }
+
+            .orbit-tab {
+                padding: 0.7rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            /* horizontal scroll degrades to vertical list on mobile */
+            .hscroll-sticky {
+                position: static;
+                height: auto;
+                overflow: visible;
+                padding: 6rem 0 3rem;
+            }
+            .hscroll-track {
+                flex-direction: column;
+                width: auto;
+                transform: none !important;
+            }
+            .hscroll-track .project-card { width: auto; }
+            .hscroll-hint { display: none; }
+
+            .doodle { opacity: 0.55; }
         }
     </style>
 </head>
 <body>
+    <!-- shared SVG filters: spray edges -->
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <filter id="sprayEdge" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+            </filter>
+            <filter id="sprayEdgeHeavy" x="-30%" y="-30%" width="160%" height="160%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="10"/>
+            </filter>
+        </defs>
+    </svg>
+
     <div class="grain"></div>
-    <div class="streak streak-1"></div>
-    <div class="streak streak-2"></div>
-    <div class="streak streak-3"></div>
-    <div class="streak streak-4"></div>
-    <div class="streak streak-5"></div>
-    <div class="cursor-glow" id="cursorGlow"></div>
 
-    <nav>
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-    </nav>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1><span class="glitch" data-text="Joshua Yoon" id="nameRotate">Joshua Yoon</span></h1>
-            <p class="subtitle">CS & Math @ UIUC | Duke ML Research | Building Cool Stuff</p>
-            <p style="font-size: 1.1rem; max-width: 600px; color: #999;">Computer Science and Mathematics student at Illinois. Research at Duke's Applied ML Lab. USACO Gold. Interested in ML, systems, and hardware acceleration.</p>
-
-            <div class="links">
-                <a href="#work" class="link-btn">View Work</a>
-                <a href="resume.pdf" class="link-btn" target="_blank">Resume</a>
-                <a href="https://github.com/dbstjrgus" class="link-btn" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/joshua-yoon-99265b381" class="link-btn" target="_blank">LinkedIn</a>
-            </div>
+    <!-- graffiti pieces, parallax on scroll — few and deliberate -->
+    <div class="doodles" aria-hidden="true">
+        <!-- main piece: YOON tag, top right of hero -->
+        <div class="doodle" style="top:4%; left:46%; width:52vw; max-width:680px; opacity:0.92" data-speed="-0.03">
+            <svg viewBox="0 0 680 280" fill="none">
+                <!-- faded spray halo behind the piece -->
+                <ellipse cx="340" cy="140" rx="300" ry="110" fill="#0c0817" opacity="0.22" filter="url(#sprayEdgeHeavy)"/>
+                <g transform="rotate(-5 340 140)">
+                    <!-- 3D shadow layer -->
+                    <text x="352" y="186" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="150"
+                          fill="#9c4a17" stroke="#000" stroke-width="30" paint-order="stroke" stroke-linejoin="round">YOON</text>
+                    <!-- main fill -->
+                    <text x="340" y="174" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="150"
+                          fill="#ff8c42" stroke="#000" stroke-width="13" paint-order="stroke" stroke-linejoin="round">YOON</text>
+                    <!-- shine strokes -->
+                    <path d="M148 92 l34 -20 M215 68 l18 -11" stroke="#ffe8d1" stroke-width="8" stroke-linecap="round" opacity="0.9"/>
+                    <!-- paint runs -->
+                    <path d="M232 192 q2 26 0 36 M368 198 q3 30 1 46 M488 188 q2 22 0 32"
+                          stroke="#ff8c42" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="232" cy="232" r="5" fill="#ff8c42"/>
+                    <circle cx="369" cy="248" r="6" fill="#ff8c42"/>
+                </g>
+            </svg>
         </div>
-        <div class="scroll-indicator">↓</div>
+
+        <!-- small JY throwie, lower left -->
+        <div class="doodle" style="top:72%; left:3%; width:220px; opacity:0.85" data-speed="0.05">
+            <svg viewBox="0 0 220 130" fill="none">
+                <g transform="rotate(4 110 65)">
+                    <text x="116" y="94" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="76"
+                          fill="#2a6f6a" stroke="#000" stroke-width="20" paint-order="stroke" stroke-linejoin="round">JY</text>
+                    <text x="110" y="88" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="76"
+                          fill="#4ecdc4" stroke="#000" stroke-width="9" paint-order="stroke" stroke-linejoin="round">JY</text>
+                    <path d="M78 96 q1 14 0 20" stroke="#4ecdc4" stroke-width="5" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <canvas id="sprayCanvas"></canvas>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Intro: zoom-out hub -->
+    <section class="intro" id="top">
+        <div class="intro-sticky">
+            <div class="hero-core" id="heroCore">
+                <h1><span class="glitch" data-text="Joshua Yoon" id="nameRotate">Joshua Yoon</span></h1>
+                <p class="subtitle">CS & Math @ UIUC | Duke ML Research | Building Cool Stuff</p>
+                <p class="hero-blurb">Computer Science and Mathematics student at Illinois. Research at Duke's Applied ML Lab. USACO Gold. Interested in ML, systems, and hardware acceleration.</p>
+            </div>
+
+            <div class="orbit" id="orbit">
+                <a class="orbit-tab" href="#work"     style="--ang: -90deg; --neon: var(--orange); --tilt: -2deg"><span>Work</span></a>
+                <a class="orbit-tab" href="#projects" style="--ang:   0deg; --neon: var(--teal);   --tilt: 1.5deg"><span>Projects</span></a>
+                <a class="orbit-tab" href="#links"    style="--ang:  90deg; --neon: var(--berry);  --tilt: -1deg"><span>Links</span></a>
+                <a class="orbit-tab" href="#about"    style="--ang: 180deg; --neon: var(--cream);  --tilt: 2deg"><span>About</span></a>
+            </div>
+
+            <div class="scroll-indicator" id="scrollHint">scroll to zoom out</div>
+        </div>
     </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-inner" id="marqueeInner">
+            <span>Boom ✦</span><span>CS & Math ✦</span><span>USACO Gold ✦</span><span>ML @ Duke ✦</span><span>FPGA ✦</span><span>윤석현 ✦</span><span>Fencing ✦</span><span>Clarinet ✦</span><span>Pasta Quest ✦</span>
+        </div>
+    </div>
 
     <!-- Work & Research -->
     <section id="work">
         <div class="container">
-            <h2>Work & Research</h2>
+            <h2 class="reveal neon" style="--neon: var(--orange); --tilt: -2deg">Work & Research</h2>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Research</span>
                     <h3>Applied ML at Duke University</h3>
                     <p>Optimized 15+ ML algorithms across large-scale geographic and socioeconomic datasets. Processed 1,900+ surveys spanning 1,500+ subnational regions and 60+ data types. Developed preprocessing pipelines and statistical models to improve interpretability of complex economic indicators.</p>
@@ -562,7 +817,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Internship</span>
                     <h3>Software Engineering @ PRSONAS</h3>
                     <p>Tested and validated 3 AI-interaction products for real-world deployments. Executed internal QA scripts across multiple environments and collaborated with dev teams to identify performance limitations and improve prototype stability.</p>
@@ -573,7 +828,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Programming</span>
                     <h3>DARC SIDE Robotics Team</h3>
                     <p>Developed embedded subsystems and autonomous routines in Java for competitive robotics. Managed 35,000+ lines of time-critical robot control code across drivetrain, vision, and actuator subsystems. Contributed to state runner-up finish.</p>
@@ -584,7 +839,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Engineering</span>
                     <h3>Physics Simulation Engineer @ Aeroptera</h3>
                     <p>Created and maintained 20+ physics-based simulation environments for a prototype drone to support control system design and validation. Developed flight dynamics, actuator models, and environmental effects. Designed and executed 100+ control-system test cases emphasizing flight physics, numerical integration, and stability.</p>
@@ -595,7 +850,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Engineering</span>
                     <h3>Embedded Systems Engineer @ Illini EV Concept</h3>
                     <p>Working on an onboard camera monitoring system using STM32 microcontrollers and OV2640/UVC cameras. Interfacing camera hardware via DCMI, DMA, and I2C for real-time image capture. Integrated LCD display pipelines, CAN communication, and USB-based data transfer.</p>
@@ -607,7 +862,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card reveal">
                     <span class="project-tag">Technical</span>
                     <h3>Electric Technician @ Forge Fencing</h3>
                     <p>Repaired and maintained electrical fencing equipment and scoring systems across 60+ competitive tournaments. Ensured reliability and safety of rewired blades, body cords, and circuitry used by youth and adult athletes.</p>
@@ -621,11 +876,11 @@
         </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="projects-grid">
+    <!-- Projects: horizontal scroll gallery -->
+    <section id="projects" class="hscroll">
+        <div class="hscroll-sticky">
+            <h2 class="neon" style="--neon: var(--teal)">Projects</h2>
+            <div class="hscroll-track" id="hscrollTrack">
                 <div class="project-card">
                     <span class="project-tag">Project</span>
                     <h3>ICompressor</h3>
@@ -637,6 +892,7 @@
                         <span class="tech-tag">Huffman</span>
                         <span class="tech-tag">CMake</span>
                     </div>
+                    <a class="card-link" href="projects/icompressor.html">see the piece →</a>
                 </div>
 
                 <div class="project-card">
@@ -650,6 +906,7 @@
                         <span class="tech-tag">Solana</span>
                         <span class="tech-tag">Web3</span>
                     </div>
+                    <a class="card-link" href="projects/sentinel-auth.html">see the piece →</a>
                 </div>
 
                 <div class="project-card">
@@ -662,6 +919,7 @@
                         <span class="tech-tag">CNN</span>
                         <span class="tech-tag">FPGA</span>
                     </div>
+                    <a class="card-link" href="projects/brainwave-fpga.html">see the piece →</a>
                 </div>
 
                 <div class="project-card">
@@ -673,6 +931,7 @@
                         <span class="tech-tag">Data Structures</span>
                         <span class="tech-tag">Algorithms</span>
                     </div>
+                    <a class="card-link" href="projects/stock-predictor.html">see the piece →</a>
                 </div>
 
                 <div class="project-card">
@@ -685,18 +944,33 @@
                         <span class="tech-tag">CNN</span>
                         <span class="tech-tag">MCTS</span>
                     </div>
+                    <a class="card-link" href="projects/gomoku-ai.html">see the piece →</a>
                 </div>
             </div>
+            <p class="hscroll-hint">keep scrolling →</p>
         </div>
     </section>
 
     <!-- About -->
     <section id="about">
         <div class="container">
-            <h2>About</h2>
+            <h2 class="reveal">About</h2>
             <div class="about-content">
-                <p>CS and Mathematics undergrad at UIUC with a 4.0. Currently doing ML research at Duke's Applied Machine Learning Lab, working with large-scale socioeconomic datasets. Also building physics simulations at Aeroptera and embedded systems at Illini EV Concept.</p>
-                <p>When I'm not coding, you'll find me playing clarinet, fencing foil, or obsessively perfecting yet another pasta recipe on my quest to master them all.</p>
+                <p class="reveal">CS and Mathematics undergrad at UIUC with a 4.0. Currently doing ML research at Duke's Applied Machine Learning Lab, working with large-scale socioeconomic datasets. Also building physics simulations at Aeroptera and embedded systems at Illini EV Concept.</p>
+                <p class="reveal">When I'm not coding, you'll find me playing clarinet, fencing foil, or obsessively perfecting yet another pasta recipe on my quest to master them all.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links -->
+    <section id="links">
+        <div class="container">
+            <h2 class="reveal">Links</h2>
+            <div class="links">
+                <a href="resume.pdf" class="link-btn reveal" target="_blank"><span>Resume</span></a>
+                <a href="https://github.com/dbstjrgus" class="link-btn reveal" target="_blank"><span>GitHub</span></a>
+                <a href="https://www.linkedin.com/in/joshua-yoon-99265b381" class="link-btn reveal" target="_blank"><span>LinkedIn</span></a>
+                <a href="mailto:dbstjrgus27@gmail.com" class="link-btn reveal"><span>Email</span></a>
             </div>
         </div>
     </section>
@@ -706,77 +980,149 @@
     </footer>
 
     <script>
-        // ── Ink splatter on click ──
-        const blotColors = ['#ffd700','#ff2090','#00d4ff','#ff6600','#cc00ff','#ffffff'];
+        // ══ Spray-paint click effect (canvas) ══
+        const sprayCanvas = document.getElementById('sprayCanvas');
+        const sctx = sprayCanvas.getContext('2d');
+        const sprayColors = ['#ff8c42', '#4ecdc4', '#f2e9d8', '#d94f6b'];
+        let sprayMarks = [];
+        let sprayAnimating = false;
 
-        function spawnInkBlot(x, y) {
-            const color = blotColors[Math.floor(Math.random() * blotColors.length)];
+        function resizeSprayCanvas() {
+            sprayCanvas.width  = window.innerWidth  * devicePixelRatio;
+            sprayCanvas.height = window.innerHeight * devicePixelRatio;
+            sctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        }
+        resizeSprayCanvas();
+        window.addEventListener('resize', resizeSprayCanvas);
 
-            // main blob
-            const blot = document.createElement('div');
-            blot.className = 'inkblot';
-            blot.style.left = x + 'px';
-            blot.style.top  = y + 'px';
-            blot.style.backgroundColor = color;
-            const w = 48 + Math.random() * 44, h = 38 + Math.random() * 36;
-            blot.style.width  = w + 'px';
-            blot.style.height = h + 'px';
-            const r = () => (30 + Math.random() * 40 | 0);
-            blot.style.borderRadius = `${r()}% ${r()}% ${r()}% ${r()}% / ${r()}% ${r()}% ${r()}% ${r()}%`;
-            blot.style.setProperty('--rot', (Math.random() * 360 | 0) + 'deg');
-            document.body.appendChild(blot);
-            setTimeout(() => blot.remove(), 700);
+        const gauss = () => (Math.random() + Math.random() + Math.random()) / 3 - 0.5; // ~N(0, .29)
 
-            // satellite droplets
-            for (let i = 0; i < 8; i++) {
-                const drop = document.createElement('div');
-                drop.className = 'inkdrop';
-                const angle = Math.random() * Math.PI * 2;
-                const dist  = 28 + Math.random() * 58;
-                const sz    = 4 + Math.random() * 11;
-                drop.style.left            = x + 'px';
-                drop.style.top             = y + 'px';
-                drop.style.width           = sz + 'px';
-                drop.style.height          = sz * (1.1 + Math.random() * 0.9) + 'px';
-                drop.style.backgroundColor = color;
-                drop.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
-                drop.style.setProperty('--dy', (Math.sin(angle) * dist) + 'px');
-                drop.style.animationDelay  = (Math.random() * 0.07) + 's';
-                document.body.appendChild(drop);
-                setTimeout(() => drop.remove(), 700);
+        function sprayAt(x, y) {
+            const color = sprayColors[Math.floor(Math.random() * sprayColors.length)];
+            const mark = { color, dots: [], drips: [], born: performance.now(), life: 3800 };
+
+            // dense soft core — overlapping blobs
+            const coreR = 16 + Math.random() * 14;
+            for (let i = 0; i < 14; i++) {
+                mark.dots.push({
+                    x: x + gauss() * coreR * 1.2,
+                    y: y + gauss() * coreR * 1.2,
+                    r: coreR * (0.35 + Math.random() * 0.5),
+                    a: 0.85,
+                });
             }
+            // speckle halo — density falls off with distance
+            for (let i = 0; i < 130; i++) {
+                const ang  = Math.random() * Math.PI * 2;
+                const dist = Math.abs(gauss()) * 150 + coreR * 0.6;
+                mark.dots.push({
+                    x: x + Math.cos(ang) * dist,
+                    y: y + Math.sin(ang) * dist * 0.9,
+                    r: Math.max(0.6, 3.2 - dist / 45) * (0.5 + Math.random()),
+                    a: Math.max(0.15, 1 - dist / 160),
+                });
+            }
+            // drips running down from the core
+            const nDrips = 1 + (Math.random() * 3 | 0);
+            for (let i = 0; i < nDrips; i++) {
+                mark.drips.push({
+                    x: x + gauss() * coreR * 1.4,
+                    y: y + coreR * 0.5,
+                    w: 2 + Math.random() * 3,
+                    len: 0,
+                    maxLen: 26 + Math.random() * 55,
+                    speed: 0.5 + Math.random() * 0.7,
+                });
+            }
+
+            sprayMarks.push(mark);
+            if (!sprayAnimating) { sprayAnimating = true; requestAnimationFrame(drawSpray); }
         }
 
-        document.addEventListener('click', (e) => spawnInkBlot(e.clientX, e.clientY));
+        function drawSpray(now) {
+            sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            sprayMarks = sprayMarks.filter(m => now - m.born < m.life);
 
-        // ── Name rotation with character-by-character write-in ──
+            for (const m of sprayMarks) {
+                const age  = now - m.born;
+                const fade = age < m.life * 0.55 ? 1 : 1 - (age - m.life * 0.55) / (m.life * 0.45);
+                sctx.fillStyle = m.color;
+
+                for (const d of m.dots) {
+                    sctx.globalAlpha = d.a * fade;
+                    sctx.beginPath();
+                    sctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    sctx.fill();
+                }
+                for (const dr of m.drips) {
+                    if (dr.len < dr.maxLen) dr.len += dr.speed * (1 - dr.len / dr.maxLen);
+                    sctx.globalAlpha = 0.8 * fade;
+                    sctx.beginPath();
+                    sctx.roundRect(dr.x - dr.w / 2, dr.y, dr.w, dr.len, dr.w / 2);
+                    sctx.fill();
+                    // bead at the tip of the drip
+                    sctx.beginPath();
+                    sctx.arc(dr.x, dr.y + dr.len, dr.w * 0.8, 0, Math.PI * 2);
+                    sctx.fill();
+                }
+            }
+            sctx.globalAlpha = 1;
+
+            if (sprayMarks.length) requestAnimationFrame(drawSpray);
+            else { sprayAnimating = false; sctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+        }
+
+        document.addEventListener('click', (e) => sprayAt(e.clientX, e.clientY));
+
+        // ══ Name rotation with character-by-character write-in ══
         const names     = ['Joshua Yoon', '윤석현', 'seokhyun', 'dbstjrgus', '11127', '尹锡铉'];
         const nameFonts = { '윤석현': 'kr-name', '尹锡铉': 'zh-name' };
         let nameIdx = 0;
         const nameEl = document.getElementById('nameRotate');
 
         function animateWriteName(text, fontClass) {
-            // Remove glitch so pseudo-elements don't overlay the reveal
             nameEl.classList.remove('glitch', 'kr-name', 'zh-name');
             nameEl.setAttribute('data-text', text);
             if (fontClass) nameEl.classList.add(fontClass);
 
-            // Build char spans
-            nameEl.innerHTML = '';
-            const isCJK = /[가-힯一-鿿]/.test(text);
-            const charDelay = isCJK ? 160 : 90; // slower per-stroke for CJK
+            // measure rendered width at the current font before swapping in the SVG
+            const meas = document.createElement('span');
+            meas.style.visibility = 'hidden';
+            meas.style.whiteSpace = 'pre';
+            meas.textContent = text;
+            nameEl.textContent = '';
+            nameEl.appendChild(meas);
+            const w  = meas.getBoundingClientRect().width;
+            const fs = parseFloat(getComputedStyle(nameEl).fontSize);
+            meas.remove();
+
+            const isCJK   = /[가-힯一-鿿]/.test(text);
+            const drawDur = isCJK ? 1.1 : 0.6;   // seconds tracing each character
+            const step    = isCJK ? 0.55 : 0.15; // pen moves on to the next character
+            const dash    = isCJK ? 2800 : 1300; // outline length budget per glyph
+
+            const NS  = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('class', 'name-svg');
+            svg.setAttribute('width', Math.ceil(w) + 4);
+            svg.setAttribute('height', Math.ceil(fs));
+            const textNode = document.createElementNS(NS, 'text');
+            textNode.setAttribute('x', '2');
+            textNode.setAttribute('y', (fs * 0.8).toFixed(1));
 
             [...text].forEach((ch, i) => {
-                const span = document.createElement('span');
-                span.className = 'name-char';
+                const span = document.createElementNS(NS, 'tspan');
                 span.textContent = ch === ' ' ? ' ' : ch;
-                nameEl.appendChild(span);
-                // stagger each character visible
-                setTimeout(() => span.classList.add('visible'), i * charDelay + 30);
+                span.style.setProperty('--d0', (i * step).toFixed(2) + 's');
+                span.style.setProperty('--dd', drawDur + 's');
+                span.style.setProperty('--dash', dash);
+                textNode.appendChild(span);
             });
+            svg.appendChild(textNode);
+            nameEl.appendChild(svg);
 
-            // After all chars are in, restore glitch state
-            const total = text.length * charDelay + 400;
+            // once written, swap back to real text so the glitch layers return
+            const total = (text.length * step + drawDur + 0.6) * 1000;
             setTimeout(() => {
                 nameEl.textContent = text;
                 nameEl.setAttribute('data-text', text);
@@ -791,42 +1137,130 @@
             animateWriteName(newName, nameFonts[newName] || null);
         }, 3600);
 
-        // Cursor glow
-        const cursorGlow = document.getElementById('cursorGlow');
-        let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+        // ══ Scroll-driven effects: progress bar, intro zoom-out hub, doodle parallax, horizontal gallery ══
+        const progressEl = document.getElementById('scrollProgress');
+        const intro      = document.querySelector('.intro');
+        const heroCore   = document.getElementById('heroCore');
+        const orbit      = document.getElementById('orbit');
+        const orbitTabs  = [...document.querySelectorAll('.orbit-tab')];
+        const scrollHint = document.getElementById('scrollHint');
+        const doodleEls  = [...document.querySelectorAll('.doodle')];
+        const hsSection   = document.querySelector('.hscroll');
+        const hsTrack     = document.getElementById('hscrollTrack');
+        const isMobile    = () => window.matchMedia('(max-width: 768px)').matches;
+
+        function sizeHScroll() {
+            if (isMobile()) { hsSection.style.height = ''; return; }
+            const extra = hsTrack.scrollWidth - window.innerWidth + 64;
+            hsSection.style.height = (window.innerHeight + Math.max(0, extra)) + 'px';
+        }
+        sizeHScroll();
+        window.addEventListener('resize', sizeHScroll);
+
+        let ticking = false;
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                const sy = window.scrollY;
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+
+                // progress bar
+                progressEl.style.transform = `scaleX(${docH ? sy / docH : 0})`;
+
+                // intro: zoom out + swirl the nav tabs in around the name
+                const introRange = intro.offsetHeight - window.innerHeight;
+                const p    = Math.min(1, Math.max(0, sy / introRange));
+                const ease = p * p * (3 - 2 * p); // smoothstep
+
+                heroCore.style.transform = `scale(${1.14 - 0.32 * ease})`;
+                scrollHint.style.opacity = Math.max(0, 1 - p * 2.5);
+
+                const ringR = Math.max(170, Math.min(window.innerWidth, window.innerHeight) * 0.37);
+                const rNow  = ringR + (1 - ease) * window.innerWidth * 0.6;
+                for (const t of orbitTabs) {
+                    t.style.setProperty('--r', rNow + 'px');
+                    t.style.setProperty('--swirl', ((1 - ease) * 90) + 'deg');
+                    t.style.setProperty('--s', (0.5 + 0.5 * ease).toFixed(3));
+                    t.style.opacity = Math.min(1, ease * 1.8);
+                }
+                orbit.classList.toggle('live', p > 0.6);
+
+                // no cursor on touch devices — power the signs once the ring forms
+                if (TOUCH && ease > 0.9) orbitTabs.forEach(t => t.classList.add('lit'));
+                checkSignProximity();
+
+                // doodle parallax
+                for (const d of doodleEls) {
+                    d.style.transform = `translateY(${sy * parseFloat(d.dataset.speed)}px)`;
+                }
+
+                // horizontal project gallery
+                if (!isMobile()) {
+                    const rect  = hsSection.getBoundingClientRect();
+                    const range = hsSection.offsetHeight - window.innerHeight;
+                    if (range > 0 && rect.top <= 0 && rect.bottom >= window.innerHeight) {
+                        const prog  = Math.min(1, Math.max(0, -rect.top / range));
+                        const extra = hsTrack.scrollWidth - window.innerWidth + 64;
+                        hsTrack.style.transform = `translateX(${-prog * extra}px)`;
+                    }
+                }
+
+                ticking = false;
+            });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        // ══ Sign proximity: neon flickers on when the cursor comes near ══
+        const TOUCH = window.matchMedia('(hover: none)').matches;
+        let cursorX = -1e4, cursorY = -1e4, proxPending = false;
+
+        function checkSignProximity() {
+            if (TOUCH) return;
+            for (const t of orbitTabs) {
+                if (parseFloat(t.style.opacity || 0) < 0.15) { t.classList.remove('lit'); continue; }
+                const r = t.getBoundingClientRect();
+                const d = Math.hypot(cursorX - (r.left + r.width / 2), cursorY - (r.top + r.height / 2));
+                t.classList.toggle('lit', d < 160);
+            }
+        }
 
         document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            cursorGlow.style.opacity = '0.5';
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            if (!proxPending) {
+                proxPending = true;
+                requestAnimationFrame(() => { proxPending = false; checkSignProximity(); });
+            }
         });
 
-        (function animateGlow() {
-            glowX += (mouseX - glowX) * 0.1;
-            glowY += (mouseY - glowY) * 0.1;
-            cursorGlow.style.left = glowX + 'px';
-            cursorGlow.style.top  = glowY + 'px';
-            requestAnimationFrame(animateGlow);
-        })();
-
-        // Scroll fade-in for cards
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
+        // ══ Banner signs power on when their section scrolls into view ══
+        const neonObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, i * 100);
+                    entry.target.classList.add('on');
+                    neonObserver.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+        }, { threshold: 0.4 });
 
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'all 0.6s ease';
-            observer.observe(card);
-        });
+        document.querySelectorAll('h2.neon').forEach(el => neonObserver.observe(el));
+
+        onScroll();
+
+        // ══ Staggered reveal on scroll ══
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('reveal'));
+                    const idx = siblings.indexOf(entry.target);
+                    setTimeout(() => entry.target.classList.add('revealed'), Math.max(0, idx) * 110);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
     </script>
 </body>
 </html>

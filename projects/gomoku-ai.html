@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gomoku AI Engine — Joshua Yoon</title>
+    <meta name="description" content="Monte Carlo Tree Search + CNN engine for playing Gomoku.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+
+    <nav>
+        <a href="../index.html" class="nav-logo">JY ✦</a>
+        <a href="../index.html#projects" class="back">← all projects</a>
+    </nav>
+
+    <header class="proj-hero">
+        <span class="project-tag">C++ · ML · 2025</span>
+        <h1>Gomoku AI Engine</h1>
+        <p class="tagline">Monte Carlo Tree Search guided by a convolutional neural network — an engine that learns where to look before it looks.</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2>Overview</h2>
+            <p>Gomoku (five-in-a-row) has a deceptively large search space — brute force gets you nowhere. This engine pairs Monte Carlo Tree Search with a CNN that guides move selection, in the style of modern game-playing systems: the network proposes promising moves, and the search verifies them.</p>
+        </section>
+
+        <section class="panel">
+            <h2>How it works</h2>
+            <ul>
+                <li>The MCTS core runs simulations from the current position, balancing exploration and exploitation across the game tree.</li>
+                <li>A convolutional neural network evaluates board states and biases the search toward strong candidate moves, pruning the effective branching factor.</li>
+                <li>The network was trained on a custom dataset, and the combined engine was benchmarked against baseline algorithms — where guided search consistently outperformed unguided play.</li>
+                <li>Performance-critical search code is written in C++, with Python handling training and experimentation.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">MCTS</span>
+                <span class="tech-tag">CNN</span>
+                <span class="tech-tag">Custom Dataset</span>
+            </div>
+        </section>
+
+        <a class="link-btn" href="../index.html#projects">← Back to the wall</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
+    </footer>
+</body>
+</html>

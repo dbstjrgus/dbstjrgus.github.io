@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel Auth — Joshua Yoon</title>
+    <meta name="description" content="Sentinel Auth — a policy gateway for autonomous AI agents with a Solana-backed audit trail.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+
+    <nav>
+        <a href="../index.html" class="nav-logo">JY ✦</a>
+        <a href="../index.html#projects" class="back">← all projects</a>
+    </nav>
+
+    <header class="proj-hero">
+        <span class="project-tag">Python · Web3 · 2025</span>
+        <h1>Sentinel Auth</h1>
+        <p class="tagline">A policy gateway that stands between autonomous AI agents and the real world — every action gets checked before it runs.</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2>Overview</h2>
+            <p>Autonomous agents are powerful and unpredictable — letting one loose with API keys and a budget is a leap of faith. Sentinel Auth removes the faith part: it intercepts every agent action and evaluates it against developer-defined rules before allowing downstream execution.</p>
+            <p>Built with FastAPI and PostgreSQL, it acts as a programmable checkpoint layer between an agent and everything the agent wants to touch.</p>
+        </section>
+
+        <section class="panel">
+            <h2>How it works</h2>
+            <ul>
+                <li>The authorization engine enforces configurable spend limits, HTTP method allowlists, and per-policy rate limits on every intercepted action.</li>
+                <li>Violations return structured <code>403 / 429</code> error envelopes, so agents (and their developers) get machine-readable feedback instead of silent failures.</li>
+                <li>Every allow/block decision is anchored to a Solana-backed audit trail — an immutable, on-chain record of what the agent tried to do and what the gateway decided.</li>
+                <li>High-stakes actions exceeding $1,000 trigger a <code>402 Payment Required</code> x402 challenge, demanding a cryptographic wallet signature before the action can proceed.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Solana</span>
+                <span class="tech-tag">REST API</span>
+                <span class="tech-tag">Web3</span>
+            </div>
+        </section>
+
+        <a class="link-btn" href="../index.html#projects">← Back to the wall</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
+    </footer>
+</body>
+</html>

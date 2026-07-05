@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Wave Spike Detection &amp; FPGA — Joshua Yoon</title>
+    <meta name="description" content="Real-time EEG spike detection with CNN inference accelerated on FPGA.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain"></div>
+
+    <nav>
+        <a href="../index.html" class="nav-logo">JY ✦</a>
+        <a href="../index.html#projects" class="back">← all projects</a>
+    </nav>
+
+    <header class="proj-hero">
+        <span class="project-tag">Hardware · ML · 2025</span>
+        <h1>Brain Wave Spike Detection &amp; FPGA</h1>
+        <p class="tagline">A real-time neural signal pipeline — from raw EEG streams to CNN inference running on custom FPGA hardware.</p>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+            <h2>Overview</h2>
+            <p>Detecting spikes in brain wave data is a race against latency: the signal is high-frequency, noisy, and only useful if you catch events as they happen. This project builds a full pipeline for real-time neural spike detection, integrating Python and C++ signal processing with FPGA-based hardware acceleration for low-latency inference.</p>
+        </section>
+
+        <section class="panel">
+            <h2>How it works</h2>
+            <ul>
+                <li>High-frequency EEG time-series streams are processed through filtering and feature-extraction stages before hitting the model.</li>
+                <li>A CNN performs spike detection on the extracted features; int8 quantization shrinks the model to a size that hardware can execute efficiently.</li>
+                <li>CNN inference modules are implemented in SystemVerilog, with the hardware architecture designed for throughput and latency — pipelined for real-time execution on FPGA.</li>
+                <li>The Python/C++ host side handles data ingest and orchestration, while the FPGA handles the compute-heavy inner loop.</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>Stack</h2>
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">C++</span>
+                <span class="tech-tag">SystemVerilog</span>
+                <span class="tech-tag">FPGA</span>
+                <span class="tech-tag">CNN</span>
+                <span class="tech-tag">int8 Quantization</span>
+                <span class="tech-tag">Signal Processing</span>
+            </div>
+        </section>
+
+        <a class="link-btn" href="../index.html#projects">← Back to the wall</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Joshua Yoon &mdash; <a href="mailto:dbstjrgus27@gmail.com">dbstjrgus27@gmail.com</a></p>
+    </footer>
+</body>
+</html>
